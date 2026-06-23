@@ -1,0 +1,99 @@
+{
+  "name": "error-sound",
+  "displayName": "Error Sound",
+  "description": "Plays a sound whenever error output appears in the integrated terminal.",
+  "version": "0.0.2",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "errorSound.test",
+        "title": "Error Sound: Play Test Sound"
+      },
+      {
+        "command": "errorSound.toggle",
+        "title": "Error Sound: Toggle Enabled"
+      },
+      {
+        "command": "errorSound.selectSound",
+        "title": "Error Sound: Choose Sound"
+      },
+      {
+        "command": "errorSound.mute",
+        "title": "Error Sound: Mute"
+      },
+      {
+        "command": "errorSound.unmute",
+        "title": "Error Sound: Unmute"
+      }
+    ],
+    "configuration": {
+      "title": "Error Sound",
+      "properties": {
+        "errorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Play a sound when error output appears in the integrated terminal."
+        },
+        "errorSound.errorPattern": {
+          "type": "string",
+          "default": "\\b(error|exception|uncaught|unhandled|fatal)\\b|err!|✖",
+          "description": "Case-insensitive regular expression. Each terminal output line matching this triggers the sound. Requires shell integration (auto-enabled for bash/zsh/fish/pwsh)."
+        },
+        "errorSound.exitCode": {
+          "type": "boolean",
+          "default": true,
+          "description": "Also play when a terminal command finishes with a non-zero exit code."
+        },
+        "errorSound.sound": {
+          "type": "string",
+          "enum": ["error", "explosion"],
+          "default": "error",
+          "enumDescriptions": [
+            "A short error blip.",
+            "The built-in explosion boom."
+          ],
+          "description": "Which built-in sound to play. Ignored if errorSound.soundPath is set."
+        },
+        "errorSound.volume": {
+          "type": "number",
+          "default": 0.1,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Playback volume from 0 to 1 (macOS and Windows; not honored by the Linux player)."
+        },
+        "errorSound.soundPath": {
+          "type": "string",
+          "default": "",
+          "description": "Absolute path to a custom sound file. macOS/Windows accept wav and mp3; Linux is WAV-only. Leave empty for the built-in sound."
+        },
+        "errorSound.debounceMs": {
+          "type": "number",
+          "default": 400,
+          "minimum": 0,
+          "description": "Minimum gap between sounds, in milliseconds, to avoid rapid-fire playback."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.0"
+  }
+}
